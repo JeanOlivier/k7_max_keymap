@@ -105,7 +105,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 [GUILAY] = LAYOUT_ansi_68(
      KC_ESC,   KC_F1,    KC_F2,    KC_F3,    KC_F4,    KC_F5,    KC_F6,    KC_F7,    KC_F8,    KC_F9,    KC_F10,   KC_F11,     KC_F12,   KC_PAUS,  KC_PSCR,
      AC_G_TB,  _______,  AC_G_W,   AC_G_E,   _______,  AC_G_T,   _______,  _______,  _______,  _______,  _______,  _______,    _______,  _______,  _______,
-     _______,  _______,  AC_G_S,   AC_G_D,   _______,  _______,  AC_G_H,   _______,bb _______,  AC_G_L,   _______,  _______,              _______,  _______,
+     _______,  _______,  AC_G_S,   AC_G_D,   _______,  _______,  AC_G_H,   _______, _______,  AC_G_L,   _______,  _______,              _______,  _______,
      _______,  _______,  _______,  _______,  _______,  BAT_LVL,  _______,  _______,  _______,  _______,  _______,  _______,              KC_PGUP,  _______,
      _______,  _______,  _______,                                AC_G_SPC,                     _______,  _______,  _______,    KC_HOME,  KC_PGDN,  KC_END),
 };
@@ -190,8 +190,8 @@ static bool del_blocked = false; // Static as to not be defined elsewhere
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   switch (keycode){
     #ifdef ISOLIKE_ALT_ENTER
-    // RALT + ENT is the same as RALT+BSLS. 
-    // For logical placement of *{* and *}* (the former being RALT+BSLS) with ANSI enter on 
+    // RALT + ENT is the same as RALT+BSLS.
+    // For logical placement of *{* and *}* (the former being RALT+BSLS) with ANSI enter on
     // ISO-based Canadian Multilingual layout (or any other ISO layout on ANSI keyboards).
     case KC_ENT:    return special_mods(KC_BSLS, record, KC_RALT);  // RALT + ENT -> RALT + BSLS            // See comment above
     #endif
